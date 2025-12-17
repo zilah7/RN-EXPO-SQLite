@@ -1,9 +1,18 @@
 import { Stack } from "expo-router";
+import { TodoProvider } from "./contexts/TodoContext"; // Import TodoProvider
 
 export default function RootLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ title: "Todo App", headerShown: false }} />
-    </Stack>
-  )
+    <TodoProvider> {/* Tambahkan wrapper ini */}
+      <Stack>
+        <Stack.Screen 
+          name="index" 
+          options={{ 
+            title: "Todo App", 
+            headerShown: false 
+          }} 
+        />
+      </Stack>
+    </TodoProvider>
+  );
 }
